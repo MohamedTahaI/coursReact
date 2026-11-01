@@ -1,40 +1,64 @@
 {
   "cities": [
     {
-      "cityName": "Lisbon",
-      "country": "Portugal",
-      "emoji": "🇵🇹",
-      "date": "2027-10-31T15:59:59.138Z",
-      "notes": "My favorite city so far!",
-      "position": {
-        "lat": 38.727881642324164,
-        "lng": -9.140900099907554
-      },
-      "id": 73930385
-    },
-    {
-      "cityName": "Madrid",
-      "country": "Spain",
-      "emoji": "🇪🇸",
-      "date": "2027-07-15T08:22:53.976Z",
+      "cityName": "Castle Douglas",
+      "country": "United Kingdom of Great Britain and Northern Ireland",
+      "emoji": "🇬🇧",
+      "date": "2026-10-30T14:57:56.332Z",
       "notes": "",
       "position": {
-        "lat": 40.46635901755316,
-        "lng": -3.7133789062500004
+        "lat": "55.0253763048671",
+        "lng": "-3.8012695312500004"
       },
-      "id": 17806751
+      "id": 1
     },
     {
-      "cityName": "Berlin",
-      "country": "Germany",
-      "emoji": "🇩🇪",
-      "date": "2027-02-12T09:24:11.863Z",
-      "notes": "Amazing 😃",
+      "cityName": "Villemoisson-sur-Orge",
+      "country": "France",
+      "emoji": "🇫🇷",
+      "date": "2026-10-30T14:58:07.534Z",
+      "notes": "",
       "position": {
-        "lat": 52.53586782505711,
-        "lng": 13.376933665713324
+        "lat": "48.66006924507965",
+        "lng": "2.3291015625000004"
       },
-      "id": 98443197
+      "id": 2
+    },
+    {
+      "cityName": "Aitona",
+      "country": "Spain",
+      "emoji": "🇪🇸",
+      "date": "2026-10-30T14:58:11.224Z",
+      "notes": "",
+      "position": {
+        "lat": "41.50493709649792",
+        "lng": "0.41748046875000006"
+      },
+      "id": 3
+    },
+    {
+      "cityName": "Al Hammam",
+      "country": "Egypt",
+      "emoji": "🇪🇬",
+      "date": "2026-10-30T15:21:41.898Z",
+      "notes": "",
+      "position": {
+        "lat": "30.797817969628188",
+        "lng": "28.992919921875004"
+      },
+      "id": 5
+    },
+    {
+      "cityName": "Giza",
+      "country": "Egypt",
+      "emoji": "🇪🇬",
+      "date": "2026-10-31T08:09:43.379Z",
+      "notes": "",
+      "position": {
+        "lat": "29.794193454516908",
+        "lng": "31.289062500000004"
+      },
+      "id": 6
     }
   ]
 }
