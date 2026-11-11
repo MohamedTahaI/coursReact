@@ -24,7 +24,7 @@ export function convertToEmoji(countryCode) {
 const BASE_URL = "https://api.bigdatacloud.net/data/reverse-geocode-client";
 
 function Form() {
-  const { creatNewCity ,isLoading: isLoadingCityAdd } = useCities();
+  const { creatNewCity, isLoading: isLoadingCityAdd } = useCities();
   const navigate = useNavigate();
   const [lat, lng] = useUrlPosition();
   const [isLoading, setIsLoading] = useState(false);
@@ -35,33 +35,36 @@ function Form() {
   const [errorGeo, setErrorGeo] = useState("");
   const [emoji, setEmoji] = useState("");
 
-  useEffect(function () {
-    async function fetchCity() {
-      try {
-        setIsLoading(true);
-        setErrorGeo("");
-        const res = await fetch(`${BASE_URL}?latitude=${lat}&longitude=${lng}`);
-        const data = await res.json();
-        console.log(data);
-        console.log(data.countryCode);
-        if (!data.countryCode) {
-          throw new Error(
-            "That doesn't seem to be a city. Click somewhere else 😉"
+  useEffect(
+    function () {
+      async function fetchCity() {
+        try {
+          setIsLoading(true);
+          setErrorGeo("");
+          const res = await fetch(
+            `${BASE_URL}?latitude=${lat}&longitude=${lng}`,
           );
+          const data = await res.json();
+          console.log(data);
+          console.log(data.countryCode);
+          if (!data.countryCode) {
+            throw new Error(
+              "That doesn't seem to be a city. Click somewhere else 😉",
+            );
+          }
+          setCityName(data.city || data.locality || "");
+          setCountry(data.countryName || "");
+          setEmoji(convertToEmoji(data.countryCode));
+        } catch (err) {
+          setErrorGeo(err.message);
+        } finally {
+          setIsLoading(false);
         }
-        setCityName(data.city || data.locality || "");
-        setCountry(data.countryName || "");
-        setEmoji(convertToEmoji(data.countryCode));
       }
-      catch (err) {
-        setErrorGeo(err.message);
-      }
-      finally {
-        setIsLoading(false);
-      }
-    }
-    fetchCity();
-  }, [lat, lng]);
+      fetchCity();
+    },
+    [lat, lng],
+  );
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -70,7 +73,6 @@ function Form() {
     console.log("test");
 
     const newCity = {
-      cityName,
       cityName,
       country,
       emoji,
@@ -85,10 +87,16 @@ function Form() {
 
   if (isLoading) return <Spinner />;
   if (errorGeo) return <Message message={errorGeo} />;
-  if (!lat && !lng) return <Message message="Click somewhere on the map to get the city data" />;
+  if (!lat && !lng)
+    return (
+      <Message message="Click somewhere on the map to get the city data" />
+    );
 
   return (
-      <form className={`${styles.form} ${isLoadingCityAdd ? styles["form--loading"] : ""}`} onSubmit={handleSubmit} >
+    <form
+      className={`${styles.form} ${isLoadingCityAdd ? styles["form--loading"] : ""}`}
+      onSubmit={handleSubmit}
+    >
       <div className={styles.row}>
         <label htmlFor="cityName">City name</label>
         <input
@@ -96,7 +104,14 @@ function Form() {
           onChange={(e) => setCityName(e.target.value)}
           value={cityName}
         />
-        {emoji && <img className={styles.flag} src={getFlagUrl(emoji)} alt="Country flag" style={{ width: "3.2rem", height: "2rem", marginTop: "1.2rem" }} />}
+        {emoji && (
+          <img
+            className={styles.flag}
+            src={getFlagUrl(emoji)}
+            alt="Country flag"
+            style={{ width: "3.2rem", height: "2rem", marginTop: "1.2rem" }}
+          />
+        )}
       </div>
 
       <div className={styles.row}>
@@ -106,9 +121,7 @@ function Form() {
           onChange={(e) => setDate(e.target.value)}
           value={date}
         /> */}
-        <DatePicker
-          onChange={(date) => setDate(date)}
-          selected={date} />
+        <DatePicker onChange={(date) => setDate(date)} selected={date} />
       </div>
 
       <div className={styles.row}>

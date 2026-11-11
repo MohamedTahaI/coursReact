@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import styles from "./User.module.css";
 import { useFakeAuth } from "../context/FakeAuthContext";
 
-
 function User() {
   const { user, logout } = useFakeAuth();
   const navigate = useNavigate();

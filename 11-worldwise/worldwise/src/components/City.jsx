@@ -14,13 +14,15 @@ const formatDate = (date) =>
     weekday: "long",
   }).format(new Date(date));
 function City() {
-
   const { id } = useParams();
-  const { currentCity, getCity , isLoading} = useCities();
+  const { currentCity, getCity, isLoading } = useCities();
 
-  useEffect(function () {
-    getCity(id);
-  }, [id]);
+  useEffect(
+    function () {
+      getCity(id);
+    },
+    [id, getCity],
+  );
 
   const { cityName, emoji, date, notes } = currentCity;
 
