@@ -1,4 +1,7 @@
-import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import ButtonYellow from "../../ui/ButtonYellow";
+import LinkButton from "../../ui/LinkButton";
+import CartItem from "./CartItem";
 
 const fakeCart = [
   {
@@ -26,16 +29,22 @@ const fakeCart = [
 
 function Cart() {
   const cart = fakeCart;
+  const userName = useSelector((state) => state.user.userName);
 
   return (
-    <div>
-      <Link to="/menu">&larr; Back to menu</Link>
-
-      <h2>Your cart, %NAME%</h2>
-
+    <div className="flex flex-col gap-4 px-4 py-6 sm:px-6 lg:px-8">
+      <LinkButton to="/menu">&larr; Back to menu</LinkButton>
+      <h2 className="mt-7 text-xl font-semibold">Your cart, {userName}</h2>
+      <ul className="flex flex-col gap-2 my-2">
+        {cart.map((item) => (<CartItem key={item.key} item={item} />))}
+      </ul>
       <div>
-        <Link to="/order/new">Order pizzas</Link>
-        <button>Clear cart</button>
+        <ButtonYellow to="/order/new" type="primary" className="mr-4">
+          Order pizzas
+        </ButtonYellow>
+        <ButtonYellow type="secondary" >
+          Clear cart
+        </ButtonYellow>
       </div>
     </div>
   );

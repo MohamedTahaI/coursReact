@@ -11,8 +11,7 @@ function SearchOrder() {
         setQuery("");
     }
     return (
-        <div>
-            <h1>Search Order</h1>
+        <div className="flex items-center justify-between gap-5 ">
             <form
                 onSubmit={handelSubmit}
             >
@@ -21,6 +20,11 @@ function SearchOrder() {
                     placeholder="search order #"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
+                    className="rounded-full px-4 py-1 bg-yellow-100  text-sm 
+                    w-28 sm:w-56 sm:focus:w-72 
+                    focus:outline-none focus:ring-2 focus:ring-yellow-500  focus:ring-offset-2
+                    hover:placeholder:text-stone-500 duration-300 transition-all
+                    placeholder:text-stone-400 placeholder:transition-all placeholder:duration-400"
                 />
             </form>
         </div>

@@ -20,8 +20,8 @@ const router = createBrowserRouter([
       {
         path: "/menu",
         element: <Menu />,
-        loader: menuLoader,
         errorElement: <Error />,
+        loader: menuLoader,
       },
       {
         path: "/cart",
@@ -31,13 +31,12 @@ const router = createBrowserRouter([
         path: "/order/new",
         element: <CreateOrder />,
         action: updateOrderAction,
-
       },
       {
         path: "/order/:orderId",
         element: <Order />,
+        errorElement: <Error />, 
         loader: orderLoader,
-        errorElement: <Error />,
       },
     ],
   },
